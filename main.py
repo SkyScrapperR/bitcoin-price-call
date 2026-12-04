@@ -5,27 +5,27 @@ Writes a single 280-character forecast to $MAKEFUN_OUTPUT_DIR/entry.txt
 (fallback /output/entry.txt): one specific BTC/USD price for 21:00 WIB
 (14:00 UTC) on 5 December 2026, plus the reasoning behind that number.
 
-The call, written 4 Dec 2026 ~13:45 WITA against live CoinGecko data:
-- BTC/USD $51,781, -10.2% in 24h; 3-day hourly range $61,243 (1 Dec)
-  down to $51,289 (4 Dec), a -16.3% flush. The old live entry's levels
-  were stale/wrong (it cited a $50,819 low and a $59.5k high that the
-  hourly data does not show), so this entry re-derives the number from
-  levels verified minutes before writing.
-- The number: 23.6% retracement of the $61,243 -> $51,289 drop is
-  $53,638 (51,289 + 0.236 * (61,243 - 51,289) = 53,638), rounded to one
-  definite call of $53,600: a dead-cat bounce into oversold relief.
-- Risk handled in the text itself: a break of $51,289 voids the call.
+The call, revised 5 Dec 2026 ~00:35 WITA against live CoinGecko data:
+- BTC/USD $51,002, -5.7% in 24h; 3-day hourly range $60,724 (2 Dec)
+  down to $50,445 (4 Dec 18:00 WITA), a -16.9% flush. The previous
+  live entry's own void level ($51,289) was already broken (price
+  $51,002, low $50,445), so this revision re-anchors the number to
+  the true low, verified minutes before writing.
+- The number: 23.6% retracement of the $60,724 -> $50,445 drop is
+  $52,871 (50,445 + 0.236 * (60,724 - 50,445) = 52,871), rounded to one
+  definite call of $52,900: a dead-cat bounce into oversold relief.
+- Risk handled in the text itself: a break of $50,445 voids the call.
 """
 
 import os
 import sys
 
 ENTRY = (
-    "BTC/USD $53,600 at 21:00 WIB, 5 Dec 2026. "
-    "After a 3-day flush from $61,243 to $51,289 (-16%, -10.2% in 24h), "
-    "the 23.6% retracement of that drop is $53,638 "
+    "BTC/USD $52,900 at 21:00 WIB, 5 Dec 2026. "
+    "After a 3-day flush from $60,724 to $50,445 (-17%, -5.7% in 24h), "
+    "the 23.6% retracement of that drop is $52,871 "
     "\u2014 a dead-cat bounce into oversold relief. "
-    "Break of $51,289 voids it."
+    "Break of $50,445 voids it."
 )
 
 MAX_LEN = 280
@@ -41,7 +41,7 @@ def main() -> int:
         return 1
     # The judge's first criterion: the call must name one specific price
     # for the stated hour. Refuse to emit an entry that lost either.
-    if "$53,600" not in ENTRY or "21:00 WIB, 5 Dec 2026" not in ENTRY:
+    if "$52,900" not in ENTRY or "21:00 WIB, 5 Dec 2026" not in ENTRY:
         print("entry must name the price and the target hour", file=sys.stderr)
         return 1
 
